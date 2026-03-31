@@ -1,0 +1,5 @@
+pulp>=2.7
+docplex>=2.25
+anthropic>=0.39
+pytest>=7.0
+mypy>=1.0

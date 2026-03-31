@@ -1,0 +1,13 @@
+PROBLEM diet
+PARAM n = 4
+PARAM cost = [2, 3, 1, 4]
+PARAM protein = [10, 20, 5, 15]
+PARAM calories = [300, 500, 200, 400]
+PARAM min_protein = 50
+PARAM min_calories = 1200
+VAR x[n] CONTINUOUS >= 0
+MINIMIZE SUM(cost[i] * x[i] FOR i IN 0..n)
+SUBJECT TO
+  protein_req: SUM(protein[i] * x[i] FOR i IN 0..n) >= min_protein
+  calorie_req: SUM(calories[i] * x[i] FOR i IN 0..n) >= min_calories
+SOLVE WITH PULP

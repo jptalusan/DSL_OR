@@ -1,0 +1,14 @@
+PROBLEM transportation
+PARAM m = 2
+PARAM n = 3
+PARAM supply = [100, 200]
+PARAM demand = [80, 120, 100]
+VAR x[6] CONTINUOUS >= 0
+MINIMIZE x[0] + x[1] + x[2] + x[3] + x[4] + x[5]
+SUBJECT TO
+  supply_1: x[0] + x[1] + x[2] <= 100
+  supply_2: x[3] + x[4] + x[5] <= 200
+  demand_1: x[0] + x[3] >= 80
+  demand_2: x[1] + x[4] >= 120
+  demand_3: x[2] + x[5] >= 100
+SOLVE WITH CPLEX

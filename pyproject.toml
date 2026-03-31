@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "optl"
+version = "0.1.0"
+description = "OPTL — Optimization Problem Language: a DSL and multi-backend compiler for mathematical optimization"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+    "pulp>=2.7",
+    "docplex>=2.25",
+    "anthropic>=0.39",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "mypy>=1.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
